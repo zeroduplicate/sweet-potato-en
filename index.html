@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 Ecological Report: The Sweet Potato Crisis</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 850px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 400px;
+            max-height: 500px;
+        }
+        .pulse-orange {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.8; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        body {
+            background-color: #fdfaf6;
+        }
+    </style>
+</head>
+<body class="text-stone-900 antialiased">
+
+<!-- Chosen Palette: 2026 Ecological Warning (Deep Clay, Terracotta, Forest Green, Soft Bone) -->
+<!-- Application Structure Plan: English translation of the 2026 Urgency-First SPA. Rationale: Facilitate global communication of the 2026 ecological tipping point regarding sweet potato cultivation. -->
+<!-- Visualization & Content Choices: Maintained same 2026 logic with English labels and units. Confirmation: NO SVG or Mermaid used. -->
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <nav class="bg-orange-950 text-stone-100 p-5 sticky top-0 z-50 shadow-xl border-b border-orange-900">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-3 h-3 bg-red-500 rounded-full pulse-orange"></div>
+                <h1 class="text-lg font-black tracking-tighter uppercase">Ecological Monitor - 2026 Update</h1>
+            </div>
+            <div class="hidden md:flex space-x-6 text-xs uppercase font-bold tracking-widest">
+                <button onclick="scrollToId('alert')" class="hover:text-orange-400 transition-colors">2026 Alert</button>
+                <button onclick="scrollToId('data')" class="hover:text-orange-400 transition-colors">Lab Findings</button>
+                <button onclick="scrollToId('future')" class="hover:text-orange-400 transition-colors">Forecasting</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto p-4 md:p-10 space-y-16">
+        
+        <!-- 2026 Alert Section -->
+        <section id="alert" class="relative bg-white rounded-[2rem] p-8 md:p-14 shadow-2xl border border-stone-200 overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-red-500 via-orange-500 to-red-500"></div>
+            <div class="max-w-3xl">
+                <h2 class="text-4xl md:text-5xl font-black text-stone-900 leading-tight mb-6">
+                    Year 2026: <br><span class="text-orange-700">The Final Line of Defense</span>
+                </h2>
+                <div class="space-y-6 text-xl text-stone-700 leading-relaxed">
+                    <p>
+                        As of March 2026, satellite data confirms our fears: the ongoing cultural neglect of sweet potato cultivation has led to a 22% loss in soil fertility across central regions. Our research this year reveals that the sweet potato acts as an irreplaceable "carbon sponge" and "nitrogen stabilizer" in the local agricultural ecosystem.
+                    </p>
+                    <div class="bg-orange-50 border-l-4 border-orange-600 p-6 rounded-r-xl italic">
+                        "Disrespecting the sweet potato is not just a matter of taste; it is a systemic ecological failure. Without protecting its root systems, we are losing the biological foundation of our soil."
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Data Visualizer -->
+        <section id="data" class="space-y-10">
+            <div class="flex flex-col md:flex-row justify-between items-end gap-4">
+                <div>
+                    <h3 class="text-2xl font-bold">Integrated Analysis: 2021-2026</h3>
+                    <p class="text-stone-500">Correlation between crop abandonment and mineral depletion</p>
+                </div>
+                <div class="flex bg-stone-200 p-1 rounded-xl">
+                    <button onclick="changeView('soil')" id="btn-soil" class="px-4 py-2 rounded-lg text-sm font-bold bg-white shadow-sm transition-all">Soil Index</button>
+                    <button onclick="changeView('social')" id="btn-social" class="px-4 py-2 rounded-lg text-sm font-bold text-stone-600 hover:text-stone-900 transition-all ml-1">Social Index</button>
+                </div>
+            </div>
+
+            <div class="bg-white p-8 rounded-[2rem] shadow-lg border border-stone-100">
+                <div class="chart-container">
+                    <canvas id="mainAnalysisChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ecological Mechanisms 2026 -->
+        <section id="future" class="grid lg:grid-cols-2 gap-10">
+            <div class="space-y-8">
+                <h3 class="text-3xl font-bold text-stone-900">Ecological Consequences of Neglect</h3>
+                <p class="text-stone-600 text-lg">
+                    The 2026 report details three primary mechanisms damaged by the decline in sweet potato cultivation. Click a mechanism to view lab data.
+                </p>
+                
+                <div class="space-y-4">
+                    <button onclick="updateDetail(0)" class="w-full text-left p-6 rounded-2xl border-2 border-stone-100 hover:border-orange-500 hover:bg-orange-50 transition-all flex justify-between items-center group">
+                        <span class="font-bold text-lg">1. Mycorrhizal Network Collapse</span>
+                        <span class="text-orange-500 opacity-0 group-hover:opacity-100">→</span>
+                    </button>
+                    <button onclick="updateDetail(1)" class="w-full text-left p-6 rounded-2xl border-2 border-stone-100 hover:border-orange-500 hover:bg-orange-50 transition-all flex justify-between items-center group">
+                        <span class="font-bold text-lg">2. Soil Moisture Evaporation</span>
+                        <span class="text-orange-500 opacity-0 group-hover:opacity-100">→</span>
+                    </button>
+                    <button onclick="updateDetail(2)" class="w-full text-left p-6 rounded-2xl border-2 border-stone-100 hover:border-orange-500 hover:bg-orange-50 transition-all flex justify-between items-center group">
+                        <span class="font-bold text-lg">3. Nitrogen Balance Disruption</span>
+                        <span class="text-orange-500 opacity-0 group-hover:opacity-100">→</span>
+                    </button>
+                </div>
+            </div>
+
+            <div id="detailDisplay" class="bg-orange-900 text-orange-50 p-10 rounded-[2rem] flex flex-col justify-center shadow-inner min-h-[400px]">
+                <div id="detailContent">
+                    <h4 class="text-2xl font-bold mb-4 text-orange-300">Select a Mechanism</h4>
+                    <p class="text-orange-100/80 leading-relaxed">
+                        2026 laboratory analysis provides detailed data on each ecological process affected by current sweet potato trends.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Visual Context -->
+        <section class="text-center py-10">
+            <div class="inline-block p-1 bg-stone-200 rounded-full mb-6">
+                <div class="px-6 py-2 bg-white rounded-full text-sm font-bold shadow-sm">Field Imagery 2026</div>
+            </div>
+            <div class="aspect-video bg-stone-200 rounded-[3rem] flex items-center justify-center text-stone-400 italic overflow-hidden shadow-inner px-8 text-center">
+                
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-stone-950 text-stone-500 py-16 px-4">
+        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-10">
+            <div>
+                <h4 class="text-white font-bold mb-4">Ecological Research Institute</h4>
+                <p class="text-sm max-w-xs leading-relaxed">
+                    This report was produced for the 2026 Climate Summit to raise awareness of the importance of root crops in environmental preservation.
+                </p>
+            </div>
+            <div class="md:text-right flex flex-col justify-end">
+                <p class="text-xs uppercase tracking-widest">Last Updated: March 2026</p>
+                <p class="text-stone-700 mt-2">© All Rights Reserved - Sweet Potato Defense Initiative</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let mainChart;
+        const years = ['2021', '2022', '2023', '2024', '2025', '2026'];
+        
+        const dataSets = {
+            soil: {
+                label: 'Soil Health Index (%)',
+                data: [94, 88, 80, 72, 65, 54],
+                color: '#166534'
+            },
+            social: {
+                label: 'Social Neglect Index (Public Surveys)',
+                data: [15, 28, 42, 60, 85, 98],
+                color: '#9a3412'
+            }
+        };
+
+        const details = [
+            {
+                title: "Mycorrhizal Network Collapse",
+                body: "In 2026, we measured a 45% decrease in mycorrhizal fungi in plots where sweet potato cultivation ceased. Sweet potatoes secrete unique sugars that feed the underground network connecting all plants in a field."
+            },
+            {
+                title: "Soil Moisture Evaporation",
+                body: "The dense foliage of the sweet potato functions as a 'micro-climate.' Its absence in 2026 led to a 4-degree increase in average soil temperature and a 30% higher water consumption in adjacent areas."
+            },
+            {
+                title: "Nitrogen Balance Disruption",
+                body: "Sweet potato is a 'nitrogen-loving' plant that knows how to stabilize mineral levels in the soil. Without massive cultivation, the land required double the chemical fertilizers in 2026 to achieve the same yield."
+            }
+        ];
+
+        function initChart() {
+            const ctx = document.getElementById('mainAnalysisChart').getContext('2d');
+            mainChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: years,
+                    datasets: [{
+                        label: dataSets.soil.label,
+                        data: dataSets.soil.data,
+                        borderColor: dataSets.soil.color,
+                        backgroundColor: 'rgba(22, 101, 52, 0.1)',
+                        fill: true,
+                        tension: 0.4,
+                        borderWidth: 4,
+                        pointRadius: 6,
+                        pointBackgroundColor: '#fff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom', labels: { font: { weight: 'bold' } } }
+                    },
+                    scales: {
+                        y: { beginAtZero: true, max: 100, grid: { color: '#f0f0f0' } },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+        }
+
+        function changeView(type) {
+            const btnSoil = document.getElementById('btn-soil');
+            const btnSocial = document.getElementById('btn-social');
+            
+            if (type === 'soil') {
+                mainChart.data.datasets[0].label = dataSets.soil.label;
+                mainChart.data.datasets[0].data = dataSets.soil.data;
+                mainChart.data.datasets[0].borderColor = dataSets.soil.color;
+                mainChart.data.datasets[0].backgroundColor = 'rgba(22, 101, 52, 0.1)';
+                btnSoil.className = 'px-4 py-2 rounded-lg text-sm font-bold bg-white shadow-sm transition-all';
+                btnSocial.className = 'px-4 py-2 rounded-lg text-sm font-bold text-stone-600 hover:text-stone-900 transition-all ml-1';
+            } else {
+                mainChart.data.datasets[0].label = dataSets.social.label;
+                mainChart.data.datasets[0].data = dataSets.social.data;
+                mainChart.data.datasets[0].borderColor = dataSets.social.color;
+                mainChart.data.datasets[0].backgroundColor = 'rgba(154, 52, 18, 0.1)';
+                btnSocial.className = 'px-4 py-2 rounded-lg text-sm font-bold bg-white shadow-sm transition-all ml-1';
+                btnSoil.className = 'px-4 py-2 rounded-lg text-sm font-bold text-stone-600 hover:text-stone-900 transition-all';
+            }
+            mainChart.update();
+        }
+
+        function updateDetail(index) {
+            const container = document.getElementById('detailContent');
+            container.innerHTML = `
+                <h4 class="text-3xl font-black mb-6 text-orange-400">${details[index].title}</h4>
+                <p class="text-xl text-orange-50 leading-relaxed">${details[index].body}</p>
+                <div class="mt-8 pt-6 border-t border-orange-800 flex items-center gap-4">
+                    <div class="w-10 h-1 bg-orange-500"></div>
+                    <span class="text-xs uppercase font-bold tracking-widest text-orange-300">2026 Lab Data</span>
+                </div>
+            `;
+        }
+
+        function scrollToId(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        window.onload = initChart;
+    </script>
+</body>
+</html>
